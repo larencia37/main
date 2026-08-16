@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #f4f7fb; }
+  h1 { color: #0f766e; }
+  .card { background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); margin-bottom: 14px; }
+  input, button, select { padding: 8px; margin: 4px; border-radius: 6px; border: 1px solid #ccc; }
+  button { background: #0d9488; color: #fff; border: 0; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>🦷 VeneHealth (Apps Script)</h1>
+<div class="card">
+  <h3>Nuevo paciente</h3>
+  <input id="nombres" placeholder="Nombres">
+  <input id="apellidos" placeholder="Apellidos">
+  <input id="cedula" placeholder="Cédula">
+  <input id="telefono" placeholder="Teléfono">
+  <button onclick="crearPaciente()">Guardar</button>
+</div>
+<div class="card">
+  <h3>Buscar pacientes</h3>
+  <input id="q" placeholder="cédula o nombre">
+  <button onclick="buscar()">Buscar</button>
+  <table><thead><tr><th>Cédula</th><th>Nombre</th><th>Teléfono</th></tr></thead><tbody id="resultados"></tbody></table>
+</div>
+<script>
+  function crearPaciente() {
+    google.script.run
+      .withSuccessHandler(function () { alert('Paciente guardado'); buscar(); })
+      .crearPaciente({
+        nombres: document.getElementById('nombres').value,
+        apellidos: document.getElementById('apellidos').value,
+        cedula: document.getElementById('cedula').value,
+        telefono: document.getElementById('telefono').value
+      });
+  }
+  function buscar() {
+    const q = document.getElementById('q').value;
+    google.script.run.withSuccessHandler(function (lista) {
+      document.getElementById('resultados').innerHTML = lista.map(function (p) {
+        return '<tr><td>' + p.Cedula + '</td><td>' + p.Nombres + ' ' + p.Apellidos + '</td><td>' + p.Telefono + '</td></tr>';
+      }).join('');
+    }).buscarPacientes(q);
+  }
+  buscar();
+</script>
+</body>
+</html>

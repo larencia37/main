@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeneHealth · Sistema Hospitalario y Odontológico</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦷</text></svg>" />
+</head>
+<body>
+  <!-- Login -->
+  <div id="login-view" class="login-wrap">
+    <form id="login-form" class="login-card">
+      <div class="brand">
+        <span class="logo">🦷</span>
+        <div>
+          <h1>VeneHealth</h1>
+          <p>Sistema Hospitalario y Odontológico · Venezuela</p>
+        </div>
+      </div>
+      <label>Correo</label>
+      <input type="email" id="email" value="admin@clinica.ve" required />
+      <label>Contraseña</label>
+      <input type="password" id="password" value="admin123" required />
+      <button type="submit" class="btn primary">Ingresar</button>
+      <div class="demo-hint">
+        <strong>Demo:</strong> admin@clinica.ve / admin123<br/>
+        medico@clinica.ve / medico123 · odonto@clinica.ve / odonto123
+      </div>
+      <div id="login-error" class="error"></div>
+    </form>
+  </div>
+
+  <!-- App -->
+  <div id="app-view" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand small">
+        <span class="logo">🦷</span>
+        <strong>VeneHealth</strong>
+      </div>
+      <nav id="nav"></nav>
+      <div class="user-box">
+        <div id="user-name"></div>
+        <small id="user-role"></small>
+        <button class="btn ghost small" id="logout">Cerrar sesión</button>
+      </div>
+    </aside>
+    <main class="content">
+      <header class="topbar">
+        <h2 id="page-title">Inicio</h2>
+        <div id="page-actions"></div>
+      </header>
+      <section id="page"></section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <header><h3 id="modal-title"></h3><button id="modal-close" class="btn ghost">✕</button></header>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
