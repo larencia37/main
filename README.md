@@ -1,38 +1,85 @@
-# VeneHealth SaaS Starter
+# 🦷 VeneHealth — Sistema Hospitalario y Odontológico (Venezuela)
 
-## Hospital & Clinical Management SaaS Starter
+Sistema administrativo hospitalario y odontológico **HIS ligero + Practice Management**, con cumplimiento de la normativa venezolana. Incluye:
 
-This repository contains the initial foundation for a Venezuelan hospital and clinic management SaaS.
+- Gestión de **pacientes** (cédula/RIF, seguros/IVSS, contacto de emergencia).
+- **Agenda/citas** con estados y profesionales.
+- **Historia clínica electrónica** evoluciones SOAP, alergias, medicamentos, signos vitales, diagnósticos **CIE-10** y **firma electrónica** (hash SHA-256).
+- **Módulo odontológico** con **odontograma FDI interactivo** y planes de tratamiento/presupuestos.
+- **Facturación y caja** con **exención de IVA** para servicios médico-asistenciales/odontológicos, múltiples métodos de pago y numeración secuencial.
+- **Inventario/kardex** con alertas de stock bajo y lotes/vencimientos.
+- **Reportes/dashboard** y **exportación JSON para la Historia Clínica Única Digital** (MPPS/MINCYT).
+- **RBAC**, **auditoría inmutable** y **consentimientos informados**.
+- Implementación de referencia adicional en **Google Apps Script + Sheets** (`apps_script/`).
+- Manuales de usuario, administrador, técnico y de cumplimiento en `docs/`.
 
-### Included components
-- `docker-compose.yml` with PostgreSQL, Redis, MinIO, and FastAPI backend.
-- Backend starter app in `app/`.
-- Multi-tenant models for tenants, users, patients, and appointments.
-- Authentication and basic API structure.
+## Cumplimiento normativo
 
-### Run locally
-1. Start services:
-   ```bash
-   docker compose up --build
-   ```
+- Constitución de la República Bolivariana de Venezuela, arts. 28 y 60, y sentencia TSJ 1318/2011 (protección de datos sensibles / hábeas data).
+- Ley Orgánica de Salud (historia clínica única, completa, confidencial).
+- Ley de Mensajes de Datos y Firmas Electrónicas (sello de integridad y firmas).
+- Ley Especial contra Delitos Informáticos (RBAC + auditoría).
+- Ley del IVA / Providencias SENIAT (servicios de salud exentos; integración con software homologado cuando aplique).
+- Preparado para interoperabilidad con la **Historia Clínica Única Digital** nacional.
 
-2. Visit the API docs:
-   ```
-   http://localhost:8000/docs
-   ```
+## Inicio rápido (local)
 
-3. Create a tenant and register users using the API.
+```bash
+cd app
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
 
-### API endpoints
-- `POST /api/v1/tenants/` - create a tenant.
-- `GET /api/v1/tenants/` - list tenants.
-- `POST /api/v1/auth/register` - register a user.
-- `POST /api/v1/auth/token` - obtain JWT access token.
-- `POST /api/v1/patients/` - create a patient (requires `x-tenant-id`).
-- `GET /api/v1/patients/` - list patients.
-- `POST /api/v1/appointments/` - create an appointment.
-- `GET /api/v1/appointments/` - list appointments.
+Abra **http://localhost:8000**. La base SQLite se crea automáticamente con datos de demostración.
 
-### Notes
-- This is a starting point for Phase 0 of the roadmap.
-- The backend is designed to separate infrastructure from business logic.
+### Docker
+
+```bash
+docker compose up --build
+```
+
+### Usuarios de demostración
+
+| Correo | Contraseña | Rol |
+|---|---|---|
+| admin@clinica.ve | admin123 | Administrador |
+| medico@clinica.ve | medico123 | Médico |
+| odonto@clinica.ve | odonto123 | Odontólogo |
+| recepcion@clinica.ve | recep123 | Recepción |
+| caja@clinica.ve | caja123 | Caja |
+
+## Documentación de la API
+
+- Swagger UI: `http://localhost:8000/docs`
+- ReDoc: `http://localhost:8000/redoc`
+
+## Estructura
+
+```
+app/
+  main.py              # FastAPI, routers, estáticos, seed
+  config.py            # Configuración (SQLite/Postgres, IVA, etc.)
+  database.py          # SQLAlchemy
+  security.py          # JWT, RBAC, hash, auditoría
+  seed.py              # Datos de demostración
+  models/              # Modelos ORM
+  schemas/             # Esquemas Pydantic
+  api/v1/              # Endpoints REST
+  static/              # SPA (HTML/CSS/JS)
+apps_script/           # Implementación Google Sheets + Apps Script
+docs/                  # Manuales y cumplimiento
+docker-compose.yml
+```
+
+## Producción
+
+- Use PostgreSQL configurando `DATABASE_URL`.
+- Cambie `SECRET_KEY` y restrinja CORS.
+- Sirva tras HTTPS y configure backups.
+- Para facturación fiscal formal, integre con un proveedor de software **homologado por el SENIAT**.
+- Revise `docs/CUMPLIMIENTO_SEGURIDAD.md` antes del go-live.
+
+## Licencia / uso
+
+Software de referencia para clínicas y consultorios en Venezuela. Revise con asesoría legal y contable local los requisitos fiscales y de protección de datos aplicables a su organización.
